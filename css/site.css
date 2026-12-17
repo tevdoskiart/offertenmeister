@@ -309,3 +309,13 @@ footer a,.kontakt .text p a{display:inline-block;padding:12px 2px;margin:-12px 0
 @keyframes menu-ein{from{transform:translateY(-10px)}to{transform:none}}
 @keyframes knopf-puls{0%{box-shadow:0 0 0 0 rgba(200,38,27,.55)}100%{box-shadow:0 0 0 16px rgba(200,38,27,0)}}
 @media(min-width:641px) and (max-width:1120px){.menu,.links{gap:18px}.logo img{height:58px}}
+
+/* Startangebot CHF 990 (500 bei Zusage, 490 wenn fertig), über den Paketen */
+.start-angebot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) auto;gap:22px 40px;align-items:center;margin-bottom:22px;padding:clamp(24px,3vw,40px);border-radius:28px;background:var(--weiss);border:3px solid var(--rot)}
+.start-titel{margin:0 0 6px;font-weight:700;color:var(--rot)}
+.start-preis{margin:0;font-size:clamp(40px,4.4vw,58px);font-weight:850;line-height:1;letter-spacing:-.02em}
+.start-preis small{display:block;margin-top:8px;font-size:17px;font-weight:400;line-height:1.4;letter-spacing:0;color:var(--text-2)}
+.start-angebot ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.start-angebot li{padding-left:28px;position:relative}
+.start-angebot li::before{content:"";position:absolute;left:0;top:.45em;width:14px;height:8px;border-left:3px solid var(--rot);border-bottom:3px solid var(--rot);transform:rotate(-45deg)}
+@media (max-width:980px){.start-angebot{grid-template-columns:minmax(0,1fr)}.start-angebot .btn{justify-self:start}}

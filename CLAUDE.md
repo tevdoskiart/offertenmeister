@@ -28,6 +28,7 @@ Alles, was Kunden sehen, ist Schweizer Hochdeutsch: Sie-Form, "ss" statt "ß", C
 - Bewegung sparsam und immer mit `prefers-reduced-motion` abschaltbar.
 
 ## Preise (überall gleich halten: Preiskarten, FAQ, Schema)
+- Startangebot für die ersten 3 Betriebe (seit 17.12.2026): CHF 990 einmalig, CHF 500 bei Zusage zum Entwurf, CHF 490, wenn die Seite fertig ist. Erstes Jahr inklusive, danach CHF 390 pro Jahr. Nach 3 Aufträgen überall entfernen (Startseite DE/EN, FAQ, Intro-Banner, `angebot/`, `entwurf.html`, `tools/entwurf-vorlage.html` + `npm run entwurf`).
 - Basic: CHF 490 Start + CHF 190 pro Monat, oder CHF 1'990 einmalig.
 - Premium: CHF 790 Start + CHF 290 pro Monat, oder CHF 2'990 einmalig.
 - Einmalig: erstes Jahr inklusive, danach CHF 390 pro Jahr.

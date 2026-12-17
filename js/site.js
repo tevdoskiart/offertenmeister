@@ -42,7 +42,7 @@ if(M)M.addEventListener('click',e=>{const t=text();if(!t){e.preventDefault();ret
 // Intro-Banner: einmal pro Besucher, kurz nach dem Laden. Schliessen mit ×, Esc oder Klick daneben.
 const I=document.getElementById('intro');
 if(I&&typeof I.showModal==='function'){
- const K='om-intro-190';let gesehen=false;
+ const K='om-intro-start990';let gesehen=false;
  try{gesehen=localStorage.getItem(K)==='1'}catch(e){}
  const zu=()=>{if(I.open)I.close();try{localStorage.setItem(K,'1')}catch(e){}};
  I.querySelector('.intro-zu').addEventListener('click',zu);
