@@ -203,9 +203,10 @@ test('Angebotsseiten: Vorschaubild für WhatsApp/E-Mail und Preise wie auf der S
 test('Startangebot CHF 990 (500 + 490) auf Startseiten, Angebotsseiten und im Entwurf gleich', () => {
   for (const f of ['index.html', 'en/index.html', 'angebot/jetzt/index.html', 'angebot/website/index.html', 'entwurf.html']) {
     const t = text(parse(f).body);
-    for (const p of ['CHF 990', 'CHF 500', 'CHF 490', 'CHF 390']) assert.ok(t.includes(p), `${f}: ${p} fehlt`);
+    for (const p of ['CHF 990', 'CHF 500', 'CHF 490']) assert.ok(t.includes(p), `${f}: ${p} fehlt`);
   }
   for (const lang of ['de', 'en']) {
+    assert.ok(!/390|Google/.test(text(doc[lang].getElementById('startangebot'))), 'Startangebot = nur Website');
     const optionen = [...doc[lang].querySelectorAll('#paket option')].map((o) => o.textContent);
     const plaene = [...doc[lang].querySelectorAll('[data-plan]')].map((a) => a.dataset.plan);
     for (const p of plaene) assert.ok(optionen.includes(p), `${lang}: Option «${p}» fehlt`);
