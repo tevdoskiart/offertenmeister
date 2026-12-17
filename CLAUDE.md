@@ -14,7 +14,7 @@ Alles, was Kunden sehen, ist Schweizer Hochdeutsch: Sie-Form, "ss" statt "ß", C
 - `demo/basic/` (hell, Preisrechner) und `demo/premium/` (dunkel, DRONE-HUD, 3D). Beide `noindex` (nicht in robots.txt sperren, sonst sieht Google das noindex nicht).
 - Persönliche Entwurf-Seiten für die Akquise: `/e/<kürzel>/` (seit 28.11.2026). Neuer Betrieb = `npm run neu -- "Firma" "Ort" "079 123 45 67"` (macht Eintrag, Entwurf, Ortsseiten, Teilen-Bild `e/<kürzel>/og-v1.jpg` und zeigt E-Mail und WhatsApp-Text; verschickt nichts), dann `npm test`, `npm run schau`, Push (README «Werkzeuge»). Die alte Form `/entwurf.html?f=<kürzel>` bleibt nur für die am 27.11.2026 verschickten Links. Seit 28.11.2026 hat jeder Entwurf Ortsseiten `/e/<kürzel>/maler-<ort>/` (Feld `orte`, Vorlage `tools/ort-vorlage.html`) und JSON-LD `HousePainter`; im JSON-LD nichts Erfundenes (keine Bewertungen, Zeiten, Preise). Design der Entwürfe (`entwurf.css`) folgt der Startseite: gleiche Schrift und Farben, Akzent Rot (Feld `farbe` für eine andere Akzentfarbe).
 - Kontaktformular sendet per WhatsApp oder öffnet das E-Mail-Programm an info@offertenmeister.ch (kein Server, nichts gespeichert).
-- Teilen-Bilder: `img/og-de-v3.jpg` und `img/og-en-v3.jpg` (1200×630).
+- Teilen-Bilder: `img/og-de-v4.jpg` und `img/og-en-v4.jpg` (1200×630).
 - Handy-Menü: Burger-Knopf ab 640 px, Sprachwechsel unter 480 px im Menü.
 - `img/` Bilder als WebP, `fonts/` Schriften lokal (keine Google Fonts, kein Tracking).
 
@@ -27,14 +27,11 @@ Alles, was Kunden sehen, ist Schweizer Hochdeutsch: Sie-Form, "ss" statt "ß", C
 - Bild-Videos (Treppe, Demo-Geräte, Pakete): kurze MP4 ohne Ton über einem Standbild, Klasse `stufen-video`, Start in `js/site.js` (siehe README). Videos entstehen mit Higgsfield `seedance_2_0`, mode `fast` (Plan Basic), Start- und Endbild.
 - Bewegung sparsam und immer mit `prefers-reduced-motion` abschaltbar.
 
-## Preise (überall gleich halten: Preiskarten, FAQ, Schema)
-- Startangebot für die ersten 3 Betriebe (seit 17.12.2026): CHF 990 einmalig, CHF 500 bei Zusage zum Entwurf, CHF 490, wenn die Seite fertig ist. Nur die Website: kein Google-Profil, keine Jahresgebühr nennen (Entscheid Inhaber 17.12.2026). Nach 3 Aufträgen überall entfernen (Startseite DE/EN, FAQ, Intro-Banner, `angebot/`, `entwurf.html`, `tools/entwurf-vorlage.html` + `npm run entwurf`).
-- Basic: CHF 490 Start + CHF 190 pro Monat, oder CHF 1'990 einmalig.
-- Premium: CHF 790 Start + CHF 290 pro Monat, oder CHF 2'990 einmalig.
-- Einmalig: erstes Jahr inklusive, danach CHF 390 pro Jahr.
-- Social Media: Start CHF 390/Mt., Plus CHF 690/Mt. (Reels auch auf TikTok), Werbung CHF 350/Mt. (+ Budget direkt an Meta), Kombi Plus + Werbung CHF 990/Mt. Einrichtung CHF 290 (Werbung CHF 390), für Website-Kunden gratis. Monatlich kündbar.
-- 15 % Rabatt auf den ersten Monat (Abo-Monatspreis, nicht Start oder Einmalpreis; ersetzt den früheren «Einführungspreis für die ersten 3 Betriebe»).
-- Kostenloser Entwurf zuerst, 50 % bei Zusage, 50 % bei Übergabe.
+## Preise (überall gleich halten: Startseite, FAQ, Schema, Angebotsseiten, Entwürfe, Intro-Banner, Teilen-Bilder)
+- Ein einziges Angebot (Entscheid Inhaber 17.12.2026): Website für CHF 990 einmalig, kein Monatsabo. CHF 500 bei Zusage zum Entwurf, CHF 490, wenn die Seite fertig ist. Kostenloser Entwurf zuerst.
+- Nur die Website: kein Google-Profil, kein Social Media, keine Jahresgebühr nennen, keine laufenden Änderungen versprechen.
+- Basic/Premium, Abo und Social-Media-Pakete sind seit 17.12.2026 von der Seite genommen (letzter Stand mit allen Paketen: Commit 1a841c1). Die zugehörigen Bilder, Videos und CSS-Regeln (`.paket`, `.sozial`, `.schalter`) liegen noch im Repo. `demo/premium/` ist nicht mehr verlinkt.
+- `angebot/jetzt/`, `angebot/website/` und `angebot/social/` zeigen alle das gleiche Angebot (Links aus alten E-Mails bleiben gültig).
 
 ## Regeln für Änderungen
 - Jedes ersetzte Bild bekommt einen NEUEN Dateinamen (GitHub Pages cacht ca. 10 Minuten). Das alte Bild NICHT im gleichen Push löschen: Besucher mit einer gespeicherten Seite (vor allem iPhone/Safari) laden sonst die alte Seite mit gelöschten Bildern und sehen leere Felder (so passiert am 27.11.2026). Alte Bilder frühestens eine Woche später mit `git rm` entfernen. Am 27.11.2026 ersetzt und noch als Reserve im Ordner: `hero-3d-maler-v2`, `anfrage-offerte-v2`, `fassade-schweiz-v2`, `sieben-stufen-v2`, `demo-geraete-v3`, `paket-basic-v2`, `paket-premium-v2`, `social-maler`, `faq-maler-v2`, `kontakt-whatsapp-v2`, `intro-banner-990` (ab 05.12.2026 löschbar).

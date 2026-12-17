@@ -8,14 +8,9 @@ const PAGES = { de: 'index.html', en: 'en/index.html' };
 const doc = { de: parse(PAGES.de), en: parse(PAGES.en) };
 const html = { de: read(PAGES.de), en: read(PAGES.en) };
 
-const PRICES = {
-  basic: { start: 'CHF 490', month: 'CHF 190', once: "CHF 1'990" },
-  premium: { start: 'CHF 790', month: 'CHF 290', once: "CHF 2'990" },
-  perYear: 'CHF 390',
-  social: ['CHF 390', 'CHF 690', 'CHF 350', 'CHF 990'],
-};
-const DISCOUNT = { de: '15 % Rabatt auf den ersten Monat', en: '15% off your first month' };
-const OLD = ['CHF 990 Start', "CHF 1'490", 'Einführungspreis', 'Launch price', 'erste Bestellung', 'first order', 'gmail.com'];
+// Ein einziges Angebot (Entscheid 17.12.2026): Website für CHF 990, 500 bei Zusage, 490 wenn fertig.
+const PRICES = ['CHF 990', 'CHF 500', 'CHF 490'];
+const OLD = ['CHF 190', 'CHF 290', 'CHF 390', 'CHF 690', 'CHF 790', "CHF 1'990", "CHF 2'990", "CHF 1'490", '15 %', '15%', 'Startangebot', 'Einführungspreis', 'Launch price', 'Social Media', 'Social media', 'Google-Profil', 'Google profile', 'gmail.com'];
 
 const text = (el) => el.textContent.replace(/\s+/g, ' ').trim();
 const localPath = (url) => {
@@ -28,27 +23,11 @@ const localPath = (url) => {
 for (const lang of ['de', 'en']) {
   const d = doc[lang];
 
-  test(`[${lang}] Preiskarten zeigen die aktuellen Preise`, () => {
-    const cards = d.querySelectorAll('.paket');
-    assert.equal(cards.length, 2);
-    for (const [i, key] of [[0, 'basic'], [1, 'premium']]) {
-      const span = cards[i].querySelector('.preis span');
-      assert.equal(span.dataset.abo, PRICES[key].month);
-      assert.equal(span.dataset.kauf, PRICES[key].once);
-      const note = cards[i].querySelector('[data-abo][data-kauf].klein');
-      assert.ok(note.dataset.abo.includes(PRICES[key].start), `${key} Start`);
-      assert.ok(note.dataset.kauf.includes(PRICES.perYear), `${key} Folgejahr`);
-    }
-  });
-
-  test(`[${lang}] Social-Media-Karten zeigen die aktuellen Preise`, () => {
-    const prices = [...d.querySelectorAll('.s-karten .s-preis')].map((p) => p.firstChild.textContent.trim());
-    assert.deepEqual(prices, PRICES.social);
-  });
-
-  test(`[${lang}] Rabatt steht bei den Preisen und bei Social Media`, () => {
-    assert.ok(text(d.querySelector('.bedingungen')).includes(DISCOUNT[lang]));
-    assert.ok(text(d.querySelector('.s-punkte')).includes(DISCOUNT[lang]));
+  test(`[${lang}] Ein Angebot mit den aktuellen Preisen`, () => {
+    const a = d.querySelectorAll('.start-angebot');
+    assert.equal(a.length, 1);
+    for (const p of PRICES) assert.ok(text(a[0]).includes(p), p);
+    assert.equal(d.querySelectorAll('.paket, .s-karten, .schalter').length, 0);
   });
 
   test(`[${lang}] Keine alten Preise, Angebote oder privaten Adressen`, () => {
@@ -67,7 +46,7 @@ for (const lang of ['de', 'en']) {
       assert.equal(q.acceptedAnswer.text, text(details[i].querySelector('p')));
     });
     const faqText = JSON.stringify(faq);
-    for (const v of ['CHF 490', 'CHF 790', 'CHF 190', 'CHF 290', "CHF 1'990", "CHF 2'990"]) assert.ok(faqText.includes(v), v);
+    for (const v of PRICES) assert.ok(faqText.includes(v), v);
     const org = blocks.find((b) => b['@type'] === 'ProfessionalService');
     assert.equal(org.email, 'info@offertenmeister.ch');
   });
@@ -128,7 +107,7 @@ for (const lang of ['de', 'en']) {
     assert.equal(d.querySelector('link[rel=canonical]').href, lang === 'de' ? base : base + 'en/');
     const alt = Object.fromEntries([...d.querySelectorAll('link[rel=alternate][hreflang]')].map((l) => [l.hreflang, l.href]));
     assert.deepEqual(alt, { 'de-CH': base, en: base + 'en/', 'x-default': base });
-    assert.equal(d.querySelector('meta[property="og:image"]').content, `${base}img/og-${lang}-v3.jpg`);
+    assert.equal(d.querySelector('meta[property="og:image"]').content, `${base}img/og-${lang}-v4.jpg`);
     assert.equal(d.querySelector('meta[name="twitter:card"]').content, 'summary_large_image');
   });
 }
@@ -138,8 +117,6 @@ test('DE und EN haben den gleichen Aufbau', () => {
   assert.deepEqual(ids(doc.de), ids(doc.en));
   const imgs = (d) => [...d.querySelectorAll('img')].map((i) => i.getAttribute('src').replace(/-(de|en)(-v\d+)?\./, '$2.'));
   assert.deepEqual(imgs(doc.de), imgs(doc.en));
-  const opts = (d) => [...d.querySelectorAll('#paket option')].slice(1).map((o) => o.textContent);
-  assert.deepEqual(opts(doc.de), opts(doc.en));
 });
 
 test('DE und EN laden die gleiche Version von CSS und JS', () => {
@@ -188,27 +165,21 @@ test('Vergleich Portal / eigene Website in DE und EN', () => {
   }
 });
 
-test('Angebotsseiten: Vorschaubild für WhatsApp/E-Mail und Preise wie auf der Startseite', () => {
-  for (const [k, preise] of [['website', ['CHF 190', 'CHF 490', 'CHF 290', 'CHF 790', "CHF 1'990", "CHF 2'990"]], ['social', ['CHF 390', 'CHF 690', 'CHF 350', 'CHF 990']], ['jetzt', ['CHF 190', 'CHF 490', 'CHF 290', 'CHF 790', "CHF 1'990", "CHF 2'990"]]]) {
+test('Angebotsseiten: Vorschaubild und das gleiche Angebot wie auf der Startseite', () => {
+  for (const k of ['website', 'social', 'jetzt']) {
     const f = `angebot/${k}/index.html`;
     const d = parse(f);
-    assert.equal(d.querySelector('meta[property="og:image"]').content, `https://offertenmeister.ch/angebot/angebot-${k}-v2.jpg`);
-    assert.ok(exists(`angebot/angebot-${k}-v2.jpg`) && exists(`angebot/angebot-${k}-v2-720.webp`));
+    assert.equal(d.querySelector('meta[property="og:image"]').content, 'https://offertenmeister.ch/angebot/angebot-jetzt-v3.jpg');
+    assert.ok(exists('angebot/angebot-jetzt-v3.jpg') && exists('angebot/angebot-jetzt-v3-720.webp'));
     assert.match(d.querySelector('meta[name="robots"]').content, /noindex/);
-    const t = d.body.textContent;
-    for (const p of preise) assert.ok(t.includes(p), `${f}: ${p} fehlt`);
+    for (const p of PRICES) assert.ok(d.body.textContent.includes(p), `${f}: ${p} fehlt`);
+    for (const old of OLD.filter((o) => o !== 'gmail.com')) assert.ok(!read(f).includes(old), `${f}: ${old}`);
   }
 });
 
-test('Startangebot CHF 990 (500 + 490) auf Startseiten, Angebotsseiten und im Entwurf gleich', () => {
-  for (const f of ['index.html', 'en/index.html', 'angebot/jetzt/index.html', 'angebot/website/index.html', 'entwurf.html']) {
-    const t = text(parse(f).body);
-    for (const p of ['CHF 990', 'CHF 500', 'CHF 490']) assert.ok(t.includes(p), `${f}: ${p} fehlt`);
-  }
-  for (const lang of ['de', 'en']) {
-    assert.ok(!/390|Google/.test(text(doc[lang].getElementById('startangebot'))), 'Startangebot = nur Website');
-    const optionen = [...doc[lang].querySelectorAll('#paket option')].map((o) => o.textContent);
-    const plaene = [...doc[lang].querySelectorAll('[data-plan]')].map((a) => a.dataset.plan);
-    for (const p of plaene) assert.ok(optionen.includes(p), `${lang}: Option «${p}» fehlt`);
+test('Entwurf-Vorlagen zeigen nur das eine Angebot', () => {
+  for (const f of ['entwurf.html', 'tools/entwurf-vorlage.html']) {
+    for (const p of PRICES) assert.ok(read(f).includes(p), `${f}: ${p} fehlt`);
+    for (const old of ['CHF 190', "CHF 1'990", 'Abo:', 'Startangebot']) assert.ok(!read(f).includes(old), `${f}: ${old}`);
   }
 });

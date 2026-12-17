@@ -10,6 +10,8 @@ Technische Referenz für https://offertenmeister.ch. Projektregeln (Preise, Desi
 
 ---
 
+> **Stand 17.12.2026:** nur noch ein Angebot (CHF 990). Preis-Schalter (`data-abo`/`data-kauf`), `data-plan`, `#paket`, Paket- und Social-Karten sind entfernt; Abschnitte dazu weiter unten gelten nur für Stände bis Commit 1a841c1.
+
 ## 1. Dateien
 
 | Pfad | Inhalt |
@@ -21,7 +23,7 @@ Technische Referenz für https://offertenmeister.ch. Projektregeln (Preise, Desi
 | `404.html` | Fehlerseite DE + EN, eigenes kleines CSS |
 | `demo/basic/index.html` | Demo «Basic» (hell), CSS und JS in der Datei, DE/EN umschaltbar |
 | `demo/premium/index.html` | Demo «Premium» (dunkel, 3D), CSS und JS in der Datei, nur DE |
-| `img/` | Bilder (WebP), Teilen-Bilder `og-de-v3.jpg` / `og-en-v3.jpg` (1200×630) |
+| `img/` | Bilder (WebP), Teilen-Bilder `og-de-v4.jpg` / `og-en-v4.jpg` (1200×630) |
 | `fonts/` | Archivo (Startseiten), Inter, Inter Tight, JetBrains Mono (Demos) |
 | `sitemap.xml`, `robots.txt`, `CNAME` | SEO und Domain |
 | `_config.yml` | Jekyll: schliesst interne Dateien von der Website aus |
@@ -44,8 +46,7 @@ Abschnitte in dieser Reihenfolge (IDs sind Sprungziele im Menü und in DE/EN ide
 | `#vergleich` | «Offertenportal oder eigene Website?»: `.v-portal` (5 Minuspunkte) gegen `.v-eigen` (6 Pluspunkte, Knopf zu `#kontakt`). Keine Konkurrenz mit Namen nennen. |
 | `#ablauf` | 4 Schritte |
 | `#demos` | Links zu den Demos |
-| `#pakete` | Preiskarten Basic/Premium mit Schalter |
-| `#social` | Social-Media-Angebot mit 4 Karten |
+| `#pakete` | Das eine Angebot: Website CHF 990 (`#startangebot`) |
 | `#faq` | Häufige Fragen (`<details>`) |
 | `#kontakt` | Formular, das WhatsApp öffnet |
 | `#impressum`, `#datenschutz` | im Footer |
@@ -67,7 +68,7 @@ const TX = EN ? { … } : { … };
 | --- | --- | --- |
 | `TX.leer` | `string` | Fehlertext, wenn der Firmenname fehlt |
 | `TX.betreff(firma)` | `(string) => string` | Betreff der E-Mail (Link `#mail`) |
-| `TX.nachricht(firma, ort, web, paket)` | `(string, string, string, string) => string` | Text der WhatsApp-Nachricht. Leeres `ort` → `-`, leeres `web` → `keine` / `none` |
+| `TX.nachricht(firma, ort, web)` | `(string, string, string) => string` | Text der WhatsApp-Nachricht. Leeres `ort` → `-`, leeres `web` → `keine` / `none` |
 
 Neue sprachabhängige Texte im Script immer in **beide** Zweige von `TX` schreiben.
 
@@ -104,7 +105,7 @@ Klick auf ein Element mit `data-plan` setzt `#paket` auf diesen Wert. Der Wert m
 | --- | --- | --- |
 | `form#f` | ja | `submit` wird abgefangen, nichts wird gesendet oder gespeichert |
 | `#firma` | ja | leer (nach `trim`) → `TX.leer` in `#hinweis`, Fokus zurück auf `#firma` |
-| `#ort`, `#web`, `#paket` | nein | gehen in `TX.nachricht` |
+| `#ort`, `#web` | nein | gehen in `TX.nachricht` |
 | `#hinweis` | ja | `role="status"`, zeigt Fehler an |
 
 ### 3.5 Handy-Menü
@@ -212,7 +213,7 @@ Messung: `lighthouse` gegen eine lokale Kopie mit gzip (GitHub Pages komprimiert
 | `FAQPage` (JSON-LD) | `<head>` | **Gleiche Fragen und Antworten, gleiche Reihenfolge** wie die sichtbaren `<details>` in `#faq` (Test prüft das Wort für Wort) |
 | `canonical` | `<head>` | DE `/`, EN `/en/` |
 | `hreflang` | `<head>` | `de-CH` → `/`, `en` → `/en/`, `x-default` → `/` (auf beiden Seiten gleich) |
-| Open Graph | `<head>` | `og:image` = `og-de-v3.jpg` / `og-en-v3.jpg`, `og:locale`, `twitter:card` |
+| Open Graph | `<head>` | `og:image` = `og-de-v4.jpg` / `og-en-v4.jpg`, `og:locale`, `twitter:card` |
 | `sitemap.xml` | Root | beide Seiten mit `xhtml:link`-Alternativen |
 | Demos | `<meta name="robots" content="noindex">` | **nicht** in `robots.txt` sperren |
 

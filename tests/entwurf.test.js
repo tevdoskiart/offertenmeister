@@ -41,7 +41,7 @@ test('Seiten sind persönlich, noindex, ohne offene Platzhalter und ohne fremde 
     assert.equal(d.querySelector('.tel').getAttribute('href'), 'tel:+41' + s.b.mobile.replace(/\s/g, '').slice(1));
     assert.ok(d.getElementById('ja').href.startsWith('https://wa.me/38978338208?text='));
     assert.ok(d.getElementById('ja-mail').href.startsWith('mailto:info@offertenmeister.ch?subject='));
-    assert.ok(s.html.includes("CHF 190 / Monat") && s.html.includes("CHF 1'990") && s.html.includes('CHF 490'));
+    assert.ok(s.html.includes('CHF 990') && s.html.includes('CHF 500') && s.html.includes('CHF 490') && !s.html.includes('CHF 190'));
   }
 });
 

@@ -127,4 +127,3 @@ footer{padding-block:24px;font-size:14px;color:var(--text-2);border-top:1px soli
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 
-.box .klein-zeile{margin:8px 0 12px;font-size:15px;line-height:1.5}
