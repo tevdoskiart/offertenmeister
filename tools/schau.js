@@ -14,7 +14,7 @@ function seiten() {
   const e = alle(), o = alleOrte();
   const langerName = [...e].sort((a, b) => b.b.firma.length - a.b.firma.length)[0];
   const langerOrt = [...o].sort((a, b) => b.ort.length - a.ort.length)[0];
-  return ['/', '/en/', '/404.html', '/demo/basic/', '/demo/premium/', '/angebot/website/', '/angebot/social/', '/angebot/jetzt/', '/entwurf.html?f=grueter',
+  return ['/', '/en/', '/404.html', '/demo/basic/', '/demo/premium/', '/angebot/website/', '/angebot/social/', '/angebot/jetzt/', '/ratgeber/', '/ratgeber/website-kosten-maler/', '/ratgeber/ofri-renovero-kosten/', '/ratgeber/maler-auftraege-finden/', '/ratgeber/maler-website-checkliste/', '/entwurf.html?f=grueter',
     `/e/${e[0].k}/`, `/e/${langerName.k}/`, `/e/${langerOrt.k}/${langerOrt.slug}/`];
 }
 

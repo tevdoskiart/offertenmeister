@@ -25,7 +25,10 @@ Technische Referenz für https://offertenmeister.ch. Projektregeln (Preise, Desi
 | `demo/premium/index.html` | Demo «Premium» (dunkel, 3D), CSS und JS in der Datei, nur DE |
 | `img/` | Bilder (WebP), Teilen-Bilder `og-de-v4.jpg` / `og-en-v4.jpg` (1200×630) |
 | `fonts/` | Archivo (Startseiten), Inter, Inter Tight, JetBrains Mono (Demos) |
+| `ratgeber/`, `css/ratgeber.css` | Vier Ratgeber (nur DE) und Übersicht, ohne Script |
 | `sitemap.xml`, `robots.txt`, `CNAME` | SEO und Domain |
+| `llms.txt` | Kurzbeschreibung für KI-Dienste (Google wertet sie nicht) |
+| `<32 Zeichen>.txt`, `tools/indexnow.js` | IndexNow: meldet die Adressen der Sitemap nach jeder Veröffentlichung an Bing und weitere |
 | `_config.yml` | Jekyll: schliesst interne Dateien von der Website aus |
 | `tests/`, `package.json` | Unit-Tests (nicht auf der Website) |
 | `.github/workflows/pipeline.yml` | Pipeline: Tests → Website bauen → veröffentlichen (nur wenn alles grün ist) |
@@ -209,12 +212,14 @@ Messung: `lighthouse` gegen eine lokale Kopie mit gzip (GitHub Pages komprimiert
 
 | Was | Wo | Regel |
 | --- | --- | --- |
-| `ProfessionalService` (JSON-LD) | `<head>` | Name, URL, Logo, `telephone`, `email: info@offertenmeister.ch` |
+| `ProfessionalService` (JSON-LD) | `<head>` | Name, URL, Logo, Adresse wie im Impressum, `makesOffer` mit CHF 990, `telephone`, `email: info@offertenmeister.ch` |
+| `WebSite` (JSON-LD) | `<head>` DE | Name der Website für Google |
+| `Article` + `BreadcrumbList` | `/ratgeber/…` | `headline` = h1, `dateModified` = sichtbares Datum (Test) |
 | `FAQPage` (JSON-LD) | `<head>` | **Gleiche Fragen und Antworten, gleiche Reihenfolge** wie die sichtbaren `<details>` in `#faq` (Test prüft das Wort für Wort) |
 | `canonical` | `<head>` | DE `/`, EN `/en/` |
 | `hreflang` | `<head>` | `de-CH` → `/`, `en` → `/en/`, `x-default` → `/` (auf beiden Seiten gleich) |
 | Open Graph | `<head>` | `og:image` = `og-de-v4.jpg` / `og-en-v4.jpg`, `og:locale`, `twitter:card` |
-| `sitemap.xml` | Root | beide Seiten mit `xhtml:link`-Alternativen |
+| `sitemap.xml` | Root | beide Startseiten mit `xhtml:link`-Alternativen und alle Ratgeber; `lastmod` bei jeder inhaltlichen Änderung anpassen |
 | Demos | `<meta name="robots" content="noindex">` | **nicht** in `robots.txt` sperren |
 
 ---
@@ -298,6 +303,7 @@ npm test      # node --test tests/*.test.js
 | Datei | Prüft |
 | --- | --- |
 | `tests/site.test.js` | `js/site.js` auf DE und EN: Schalter, Paket-Knöpfe, Formular, WhatsApp-Text, Menü |
+| `tests/ratgeber.test.js` | Ratgeber: Titel, Schema, Quellen, Links, Sitemap, llms.txt, IndexNow |
 | `tests/content.test.js` | Preise (`PRICES`), Rabatt, keine alten Angebote, FAQ = JSON-LD, Bilder, Links, hreflang, sitemap/robots/_config |
 | `tests/entwurf.test.js` | Entwurf-Seiten `/e/<kürzel>/`: aktuell, persönlich, noindex, Rechner, Eingaben entschärft |
 | `tests/demo.test.js` | Rechner, Kategorien, Preistabelle, Formular-Schritte, HTML-Schutz, Sprachwechsel, Dashboard |

@@ -13,6 +13,7 @@ Alles, was Kunden sehen, ist Schweizer Hochdeutsch: Sie-Form, "ss" statt "ß", C
 - Gemeinsames Design in `css/site.css`, gemeinsames Script in `js/site.js` (Sprache aus `<html lang>`, Texte im Objekt `TX`). Beide Seiten binden sie mit `?v=<zahl>` ein: nach jeder Änderung die Zahl in BEIDEN Seiten erhöhen (Cache). `404.html` = eigene Fehlerseite (DE + EN).
 - `demo/basic/` (hell, Preisrechner) und `demo/premium/` (dunkel, DRONE-HUD, 3D). Beide `noindex` (nicht in robots.txt sperren, sonst sieht Google das noindex nicht).
 - Persönliche Entwurf-Seiten für die Akquise: `/e/<kürzel>/` (seit 28.11.2026). Neuer Betrieb = `npm run neu -- "Firma" "Ort" "079 123 45 67"` (macht Eintrag, Entwurf, Ortsseiten, Teilen-Bild `e/<kürzel>/og-v1.jpg` und zeigt E-Mail und WhatsApp-Text; verschickt nichts), dann `npm test`, `npm run schau`, Push (README «Werkzeuge»). Die alte Form `/entwurf.html?f=<kürzel>` bleibt nur für die am 27.11.2026 verschickten Links. Seit 28.11.2026 hat jeder Entwurf Ortsseiten `/e/<kürzel>/maler-<ort>/` (Feld `orte`, Vorlage `tools/ort-vorlage.html`) und JSON-LD `HousePainter`; im JSON-LD nichts Erfundenes (keine Bewertungen, Zeiten, Preise). Design der Entwürfe (`entwurf.css`) folgt der Startseite: gleiche Schrift und Farben, Akzent Rot (Feld `farbe` für eine andere Akzentfarbe).
+- Ratgeber `/ratgeber/` (seit 26.12.2026, nur DE, indexierbar): Website-Kosten, Ofri/renovero, Maler-Aufträge, Website-Checkliste. Fremde Preise nur mit Quelle und Abrufdatum; alle drei Monate prüfen (nächstes Mal: März 2027), dann Text, `dateModified`, sichtbares Datum und `lastmod` ändern. Nichts erfinden: keine Kundenzahlen, keine Bewertungen, keine Garantien.
 - Kontaktformular sendet per WhatsApp oder öffnet das E-Mail-Programm an info@offertenmeister.ch (kein Server, nichts gespeichert).
 - Teilen-Bilder: `img/og-de-v4.jpg` und `img/og-en-v4.jpg` (1200×630).
 - Handy-Menü: Burger-Knopf ab 640 px, Sprachwechsel unter 480 px im Menü.
@@ -49,4 +50,5 @@ Alles, was Kunden sehen, ist Schweizer Hochdeutsch: Sie-Form, "ss" statt "ß", C
 ## Offene Punkte
 - info@offertenmeister.ch ist eingerichtet und überall eingetragen (Weiterleitung an Gmail).
 - Erste echte Referenz mit Name und Ort.
-- Google Search Console verbinden.
+- Google Search Console verbinden (am 26.12.2026 war keine Seite im Google-Index).
+- Entscheiden, wer Domain und Hosting nach der Übergabe bezahlt. Der Ratgeber sagt bis dahin: «besprechen wir, bevor Sie zusagen».

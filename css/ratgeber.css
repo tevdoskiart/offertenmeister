@@ -1,0 +1,62 @@
+/* Offertenmeister – Ratgeber (/ratgeber/…). Gleiche Farben und Schrift wie css/site.css. Kein Script nötig.
+   Nach jeder Änderung die Version im <link> aller Ratgeber-Seiten erhöhen (?v=). */
+@font-face{font-family:Archivo;src:url(/fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-style:normal;font-display:swap}
+:root{--putz:#F3ECE4;--rot:#C8261B;--rot-dunkel:#A31D14;--graphit:#2B2723;--beton:#CFC8BF;--text-2:#5A534C}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--graphit);font:400 18px/1.65 Archivo,system-ui,sans-serif}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--rot-dunkel);text-underline-offset:3px}
+a:hover{color:var(--rot)}
+:focus-visible{outline:3px solid var(--rot);outline-offset:3px}
+h1,h2,h3{margin:0;font-stretch:125%;font-variation-settings:"wdth" 125;text-wrap:balance}
+h1{font-weight:850;font-size:clamp(32px,5vw,56px);line-height:1.04;letter-spacing:-.02em;overflow-wrap:break-word;hyphens:manual}
+h2{font-weight:800;font-size:clamp(24px,3vw,34px);line-height:1.12;letter-spacing:-.015em;margin-top:56px}
+h3{font-weight:700;font-size:20px;line-height:1.25;margin-top:28px}
+p,ul,ol{margin:16px 0 0}
+ul,ol{padding-left:24px}
+li{margin-top:8px}
+.kopf{position:sticky;top:0;z-index:5;background:#fff;border-top:5px solid var(--rot);border-bottom:1px solid #E6DFD6}
+.kopf div{max-width:1240px;margin:0 auto;padding:10px clamp(18px,4vw,40px);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.kopf img{height:52px;width:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:999px;border:2px solid var(--graphit);color:var(--graphit);font-weight:700;font-size:16px;text-decoration:none;white-space:nowrap}
+.btn:hover{background:var(--graphit);color:#fff}
+.btn-rot{background:var(--rot);border-color:var(--rot);color:#fff}
+.btn-rot:hover{background:var(--rot-dunkel);border-color:var(--rot-dunkel)}
+main{max-width:800px;margin:0 auto;padding:28px clamp(18px,4vw,40px) 72px}
+.pfad{font-size:15px;color:var(--text-2);margin:0 0 24px}
+.pfad a{color:inherit;display:inline-block;padding:8px 0}
+.von{color:var(--text-2);font-size:16px}
+.kurz{margin-top:28px;padding:clamp(20px,3vw,28px);background:var(--putz);border-radius:20px}
+.kurz h2{margin:0;font-size:20px}
+.kurz p{margin-top:8px}
+.bild{margin:32px 0 0}
+.bild img{width:100%;border-radius:20px}
+.tabelle{margin-top:8px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.45}
+.tabnote{margin-top:16px;color:var(--text-2);font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-bottom:1px solid var(--beton)}
+thead th{border-bottom:2px solid var(--graphit)}
+tbody th{font-weight:700}
+.eigen th,.eigen td{border-bottom:2px solid var(--rot)}
+.vorlage{margin:20px 0 0;padding:20px 24px;background:var(--putz);border-radius:20px}
+.vorlage p:first-child{margin-top:0}
+.check{list-style:none;padding:0;counter-reset:c}
+.check li{counter-increment:c;display:grid;grid-template-columns:40px 1fr;gap:4px 16px;margin-top:0;padding:20px 0;border-bottom:1px solid var(--beton)}
+.check li::before{content:counter(c);grid-row:span 2;font-weight:850;font-size:28px;line-height:1;color:var(--rot);font-stretch:125%;font-variation-settings:"wdth" 125}
+.check h3,.check p{margin:0}
+.angebot{margin-top:64px;padding:clamp(24px,4vw,36px);background:var(--graphit);color:#fff;border-radius:24px}
+.angebot h2{margin:0;color:#fff}
+.angebot .knoepfe{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.angebot .btn:not(.btn-rot){border-color:#fff;color:#fff}
+.angebot .btn:not(.btn-rot):hover{background:#fff;color:var(--graphit)}
+.quellen{font-size:16px;color:var(--text-2)}
+.liste{list-style:none;padding:0;margin-top:40px}
+.liste li{margin:0;padding:24px 0;border-top:2px solid var(--graphit)}
+.liste h2{margin:0;font-size:clamp(22px,2.6vw,28px)}
+.liste p{margin-top:8px;color:var(--text-2)}
+.fuss{background:var(--graphit);color:#C9C1B8;font-size:15px}
+.fuss div{max-width:1240px;margin:0 auto;padding:32px clamp(18px,4vw,40px);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+.fuss p{margin:0}
+.fuss a{color:#fff;display:inline-block;padding:6px 0}
+@media(max-width:640px){body{font-size:17px}.kopf img{height:42px}.kopf .btn{min-height:44px;padding:0 16px;font-size:14px}h2{margin-top:44px}.breit{min-width:560px}}

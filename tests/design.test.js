@@ -10,7 +10,7 @@ const { alle, OG_BILD } = require('../tools/entwurf-bauen');
 const { kuerzel, eintrag, nachrichten } = require('../tools/neu');
 
 const FARBEN = { putz: '#F3ECE4', rot: '#C8261B', 'rot-dunkel': '#A31D14', graphit: '#2B2723', beton: '#CFC8BF', 'text-2': '#5A534C' };
-const CSS = ['css/site.css', 'entwurf.css'];
+const CSS = ['css/site.css', 'css/ratgeber.css', 'entwurf.css'];
 const variable = (css, name) => (css.match(new RegExp(`--${name}:\\s*(#[0-9a-fA-F]{3,6})`)) || [])[1];
 
 test('Farben: Startseite und Entwürfe haben dieselben Werte wie in CLAUDE.md', () => {

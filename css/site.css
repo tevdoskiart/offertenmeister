@@ -320,3 +320,10 @@ footer a,.kontakt .text p a{display:inline-block;padding:12px 2px;margin:-12px 0
 .start-angebot li::before{content:"";position:absolute;left:0;top:.45em;width:14px;height:8px;border-left:3px solid var(--rot);border-bottom:3px solid var(--rot);transform:rotate(-45deg)}
 @media (max-width:980px){.start-angebot{grid-template-columns:minmax(0,1fr)}.start-angebot .btn{justify-self:start}}
 .demos{grid-template-columns:minmax(0,1fr);max-width:420px}
+
+/* Ratgeber-Links auf der Startseite (Seiten selbst: css/ratgeber.css) */
+.r-kopf{display:grid;gap:14px;max-width:760px;margin-bottom:32px}
+.r-kopf p{color:var(--text-2);font-size:18px}
+.r-liste{list-style:none;margin:0;padding:0;border-bottom:2px solid var(--graphit)}
+.r-liste a{display:block;padding:20px 0;border-top:2px solid var(--graphit);font-weight:700;font-size:clamp(18px,2vw,22px);line-height:1.3;text-decoration:none}
+.r-liste a:hover{color:var(--rot);text-decoration:underline;text-underline-offset:4px}

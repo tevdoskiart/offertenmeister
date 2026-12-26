@@ -70,3 +70,14 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  indexnow:
+    name: Suchmaschinen informieren
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # Fehler hier ändern nichts an der veröffentlichten Website.
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - run: node tools/indexnow.js

@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-<url><loc>https://offertenmeister.ch/</loc><lastmod>2026-11-24</lastmod><xhtml:link rel="alternate" hreflang="de-CH" href="https://offertenmeister.ch/"/><xhtml:link rel="alternate" hreflang="en" href="https://offertenmeister.ch/en/"/></url>
-<url><loc>https://offertenmeister.ch/en/</loc><lastmod>2026-11-24</lastmod><xhtml:link rel="alternate" hreflang="de-CH" href="https://offertenmeister.ch/"/><xhtml:link rel="alternate" hreflang="en" href="https://offertenmeister.ch/en/"/></url>
+<url><loc>https://offertenmeister.ch/</loc><lastmod>2026-12-26</lastmod><xhtml:link rel="alternate" hreflang="de-CH" href="https://offertenmeister.ch/"/><xhtml:link rel="alternate" hreflang="en" href="https://offertenmeister.ch/en/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://offertenmeister.ch/"/></url>
+<url><loc>https://offertenmeister.ch/en/</loc><lastmod>2026-12-26</lastmod><xhtml:link rel="alternate" hreflang="de-CH" href="https://offertenmeister.ch/"/><xhtml:link rel="alternate" hreflang="en" href="https://offertenmeister.ch/en/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://offertenmeister.ch/"/></url>
+<url><loc>https://offertenmeister.ch/ratgeber/</loc><lastmod>2026-12-26</lastmod></url>
+<url><loc>https://offertenmeister.ch/ratgeber/website-kosten-maler/</loc><lastmod>2026-12-26</lastmod></url>
+<url><loc>https://offertenmeister.ch/ratgeber/ofri-renovero-kosten/</loc><lastmod>2026-12-26</lastmod></url>
+<url><loc>https://offertenmeister.ch/ratgeber/maler-auftraege-finden/</loc><lastmod>2026-12-26</lastmod></url>
+<url><loc>https://offertenmeister.ch/ratgeber/maler-website-checkliste/</loc><lastmod>2026-12-26</lastmod></url>
 </urlset>
